@@ -1,0 +1,89 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/nomunzaya/lab14-ai-qa/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/nomunzaya/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 48 items
+
+tests_ai_code_only/test_validators.py::test_is_valid_email[user@example.com-True] PASSED [  2%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[admin@company.mn-True] PASSED [  4%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[a@b.co-True] PASSED [  6%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[userexample.com-False] PASSED [  8%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[plainaddress-False] PASSED [ 10%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[-False] PASSED [ 12%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[user@test.com-False] PASSED [ 14%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[admin@test.com-False] PASSED [ 16%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[@test.com-False] PASSED [ 18%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[@-True] PASSED [ 20%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[user@TEST.COM-True] PASSED [ 22%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[user@test.com -True] PASSED [ 25%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[user@sub.test.com-True] PASSED [ 27%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[user@test.com.mn-True] PASSED [ 29%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[test.com@example.com-True] PASSED [ 31%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[a@@b.com-True] PASSED [ 33%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[   @   -True] PASSED [ 35%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_invalid_types[None] PASSED [ 37%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_invalid_types[123] PASSED [ 39%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_invalid_types[invalid_input2] FAILED [ 41%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_invalid_types[invalid_input3] FAILED [ 43%]
+tests_ai_code_only/test_validators.py::test_password_strength[abc12345-strong] PASSED [ 45%]
+tests_ai_code_only/test_validators.py::test_password_strength[Password1-strong] PASSED [ 47%]
+tests_ai_code_only/test_validators.py::test_password_strength[P@ssw0rd!-strong] PASSED [ 50%]
+tests_ai_code_only/test_validators.py::test_password_strength[abcdefgh-medium] PASSED [ 52%]
+tests_ai_code_only/test_validators.py::test_password_strength[12345678-medium] PASSED [ 54%]
+tests_ai_code_only/test_validators.py::test_password_strength[!@#$%^&*-medium] PASSED [ 56%]
+tests_ai_code_only/test_validators.py::test_password_strength[abcdef!@-medium] PASSED [ 58%]
+tests_ai_code_only/test_validators.py::test_password_strength[123456!@-medium] PASSED [ 60%]
+tests_ai_code_only/test_validators.py::test_password_strength[-weak] PASSED [ 62%]
+tests_ai_code_only/test_validators.py::test_password_strength[a1-weak] PASSED [ 64%]
+tests_ai_code_only/test_validators.py::test_password_strength[a1b2c3d-weak] PASSED [ 66%]
+tests_ai_code_only/test_validators.py::test_password_strength[1234567-weak] PASSED [ 68%]
+tests_ai_code_only/test_validators.py::test_password_strength[abcdefg-weak] PASSED [ 70%]
+tests_ai_code_only/test_validators.py::test_password_strength[abcdef12-strong] PASSED [ 72%]
+tests_ai_code_only/test_validators.py::test_password_strength[ABCDEFGH-medium] PASSED [ 75%]
+tests_ai_code_only/test_validators.py::test_password_strength[00000000-medium] PASSED [ 77%]
+tests_ai_code_only/test_validators.py::test_password_strength[        -medium] PASSED [ 79%]
+tests_ai_code_only/test_validators.py::test_password_strength[\u043d\u0443\u0443\u0446\u04af\u043312-strong] PASSED [ 81%]
+tests_ai_code_only/test_validators.py::test_password_strength[\u043d\u0443\u0443\u0446\u04af\u0433\u044d\u044d-medium] PASSED [ 83%]
+tests_ai_code_only/test_validators.py::test_password_strength[\xb2\xb2\xb2\xb2\xb2\xb2\xb2\xb2-medium] PASSED [ 85%]
+tests_ai_code_only/test_validators.py::test_password_strength[pw20-medium] PASSED [ 87%]
+tests_ai_code_only/test_validators.py::test_password_strength[pw21-strong] PASSED [ 89%]
+tests_ai_code_only/test_validators.py::test_password_strength[abc 1234-strong] PASSED [ 91%]
+tests_ai_code_only/test_validators.py::test_password_strength[       1-medium] PASSED [ 93%]
+tests_ai_code_only/test_validators.py::test_password_strength_invalid_types[None] PASSED [ 95%]
+tests_ai_code_only/test_validators.py::test_password_strength_invalid_types[12345678] PASSED [ 97%]
+tests_ai_code_only/test_validators.py::test_password_strength_invalid_types[12.34] PASSED [100%]
+
+=================================== FAILURES ===================================
+______________ test_is_valid_email_invalid_types[invalid_input2] _______________
+
+invalid_input = ['a@b.com']
+
+    @pytest.mark.parametrize(
+        "invalid_input",
+        [None, 123, ["a@b.com"], {"email": "a@b.com"}],
+    )
+    def test_is_valid_email_invalid_types(invalid_input):
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests_ai_code_only/test_validators.py:38: Failed
+______________ test_is_valid_email_invalid_types[invalid_input3] _______________
+
+invalid_input = {'email': 'a@b.com'}
+
+    @pytest.mark.parametrize(
+        "invalid_input",
+        [None, 123, ["a@b.com"], {"email": "a@b.com"}],
+    )
+    def test_is_valid_email_invalid_types(invalid_input):
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests_ai_code_only/test_validators.py:38: Failed
+=========================== short test summary info ============================
+FAILED tests_ai_code_only/test_validators.py::test_is_valid_email_invalid_types[invalid_input2]
+FAILED tests_ai_code_only/test_validators.py::test_is_valid_email_invalid_types[invalid_input3]
+========================= 2 failed, 46 passed in 0.04s =========================
