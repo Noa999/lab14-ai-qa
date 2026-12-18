@@ -1,0 +1,55 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/nomunzaya/lab14-ai-qa/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/nomunzaya/lab14-ai-qa
+configfile: pyproject.toml
+testpaths: tests_ai, test_check_staff.py
+collecting ... collected 45 items
+
+tests_ai/test_validators.py::test_valid_email[user@example.com] PASSED   [  2%]
+tests_ai/test_validators.py::test_valid_email[a@b.co] PASSED             [  4%]
+tests_ai/test_validators.py::test_valid_email[admin@company.mn] PASSED   [  6%]
+tests_ai/test_validators.py::test_valid_email[user.name@example.com] PASSED [  8%]
+tests_ai/test_validators.py::test_valid_email[user+tag@example.com] PASSED [ 11%]
+tests_ai/test_validators.py::test_valid_email[user@sub.test.com] PASSED  [ 13%]
+tests_ai/test_validators.py::test_email_missing_at[] PASSED              [ 15%]
+tests_ai/test_validators.py::test_email_missing_at[plainaddress] PASSED  [ 17%]
+tests_ai/test_validators.py::test_email_missing_at[user.example.com] PASSED [ 20%]
+tests_ai/test_validators.py::test_email_multiple_at[a@@b.com] PASSED     [ 22%]
+tests_ai/test_validators.py::test_email_multiple_at[a@b@c.com] PASSED    [ 24%]
+tests_ai/test_validators.py::test_email_multiple_at[a@b.com@c.org] PASSED [ 26%]
+tests_ai/test_validators.py::test_email_domain_without_dot[a@localhost] PASSED [ 28%]
+tests_ai/test_validators.py::test_email_domain_without_dot[user@company] PASSED [ 31%]
+tests_ai/test_validators.py::test_email_domain_without_dot[a.b@localhost] PASSED [ 33%]
+tests_ai/test_validators.py::test_email_domain_without_dot[a@] PASSED    [ 35%]
+tests_ai/test_validators.py::test_email_empty_local_part[@example.com] PASSED [ 37%]
+tests_ai/test_validators.py::test_email_empty_local_part[@b.co] PASSED   [ 40%]
+tests_ai/test_validators.py::test_email_blocked_domain[user@test.com] PASSED [ 42%]
+tests_ai/test_validators.py::test_email_blocked_domain[admin@test.com] PASSED [ 44%]
+tests_ai/test_validators.py::test_email_blocked_domain_uppercase PASSED  [ 46%]
+tests_ai/test_validators.py::test_email_empty_domain_label PASSED        [ 48%]
+tests_ai/test_validators.py::test_password_weak[] PASSED                 [ 51%]
+tests_ai/test_validators.py::test_password_weak[a] PASSED                [ 53%]
+tests_ai/test_validators.py::test_password_weak[1234567] PASSED          [ 55%]
+tests_ai/test_validators.py::test_password_weak[abc1234] PASSED          [ 57%]
+tests_ai/test_validators.py::test_password_weak[abcdefg] PASSED          [ 60%]
+tests_ai/test_validators.py::test_password_medium[abcdefgh] PASSED       [ 62%]
+tests_ai/test_validators.py::test_password_medium[12345678] PASSED       [ 64%]
+tests_ai/test_validators.py::test_password_medium[!@#$%^&*] PASSED       [ 66%]
+tests_ai/test_validators.py::test_password_medium[abcdef!@] PASSED       [ 68%]
+tests_ai/test_validators.py::test_password_medium[123456!@] PASSED       [ 71%]
+tests_ai/test_validators.py::test_password_medium[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] PASSED [ 73%]
+tests_ai/test_validators.py::test_password_strong[abcdef12] PASSED       [ 75%]
+tests_ai/test_validators.py::test_password_strong[abc12345] PASSED       [ 77%]
+tests_ai/test_validators.py::test_password_strong[Password1] PASSED      [ 80%]
+tests_ai/test_validators.py::test_password_strong[P@ssw0rd!] PASSED      [ 82%]
+tests_ai/test_validators.py::test_password_strong[\u043d\u0443\u0443\u0446\u04af\u043312] PASSED [ 84%]
+tests_ai/test_validators.py::test_password_strong[pw5] PASSED            [ 86%]
+tests_ai/test_validators.py::test_password_length_boundary[abc1234-weak] PASSED [ 88%]
+tests_ai/test_validators.py::test_password_length_boundary[abc12345-strong] PASSED [ 91%]
+tests_ai/test_validators.py::test_password_length_boundary[abcdefgh-medium] PASSED [ 93%]
+tests_ai/test_validators.py::test_password_length_boundary[abc123456-strong] PASSED [ 95%]
+test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [ 97%]
+test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [100%]
+
+============================== 45 passed in 0.03s ==============================
