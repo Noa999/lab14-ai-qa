@@ -1,0 +1,229 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/nomunzaya/lab14-ai-qa/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/nomunzaya/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 43 items
+
+tests_ai/test_validators.py::test_valid_email[user@example.com] PASSED   [  2%]
+tests_ai/test_validators.py::test_valid_email[a@b.co] PASSED             [  4%]
+tests_ai/test_validators.py::test_valid_email[admin@company.mn] PASSED   [  6%]
+tests_ai/test_validators.py::test_valid_email[user.name@example.com] PASSED [  9%]
+tests_ai/test_validators.py::test_valid_email[user+tag@example.com] PASSED [ 11%]
+tests_ai/test_validators.py::test_valid_email[user@sub.test.com] PASSED  [ 13%]
+tests_ai/test_validators.py::test_email_missing_at[] PASSED              [ 16%]
+tests_ai/test_validators.py::test_email_missing_at[plainaddress] PASSED  [ 18%]
+tests_ai/test_validators.py::test_email_missing_at[user.example.com] PASSED [ 20%]
+tests_ai/test_validators.py::test_email_multiple_at[a@@b.com] FAILED     [ 23%]
+tests_ai/test_validators.py::test_email_multiple_at[a@b@c.com] FAILED    [ 25%]
+tests_ai/test_validators.py::test_email_multiple_at[a@b.com@c.org] FAILED [ 27%]
+tests_ai/test_validators.py::test_email_domain_without_dot[a@localhost] FAILED [ 30%]
+tests_ai/test_validators.py::test_email_domain_without_dot[user@company] FAILED [ 32%]
+tests_ai/test_validators.py::test_email_domain_without_dot[a.b@localhost] FAILED [ 34%]
+tests_ai/test_validators.py::test_email_domain_without_dot[a@] FAILED    [ 37%]
+tests_ai/test_validators.py::test_email_empty_local_part[@example.com] FAILED [ 39%]
+tests_ai/test_validators.py::test_email_empty_local_part[@b.co] FAILED   [ 41%]
+tests_ai/test_validators.py::test_email_blocked_domain[user@test.com] PASSED [ 44%]
+tests_ai/test_validators.py::test_email_blocked_domain[admin@test.com] PASSED [ 46%]
+tests_ai/test_validators.py::test_email_blocked_domain_uppercase FAILED  [ 48%]
+tests_ai/test_validators.py::test_email_empty_domain_label FAILED        [ 51%]
+tests_ai/test_validators.py::test_password_weak[] PASSED                 [ 53%]
+tests_ai/test_validators.py::test_password_weak[a] PASSED                [ 55%]
+tests_ai/test_validators.py::test_password_weak[1234567] PASSED          [ 58%]
+tests_ai/test_validators.py::test_password_weak[abc1234] PASSED          [ 60%]
+tests_ai/test_validators.py::test_password_weak[abcdefg] PASSED          [ 62%]
+tests_ai/test_validators.py::test_password_medium[abcdefgh] PASSED       [ 65%]
+tests_ai/test_validators.py::test_password_medium[12345678] PASSED       [ 67%]
+tests_ai/test_validators.py::test_password_medium[!@#$%^&*] PASSED       [ 69%]
+tests_ai/test_validators.py::test_password_medium[abcdef!@] PASSED       [ 72%]
+tests_ai/test_validators.py::test_password_medium[123456!@] PASSED       [ 74%]
+tests_ai/test_validators.py::test_password_medium[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] PASSED [ 76%]
+tests_ai/test_validators.py::test_password_strong[abcdef12] PASSED       [ 79%]
+tests_ai/test_validators.py::test_password_strong[abc12345] PASSED       [ 81%]
+tests_ai/test_validators.py::test_password_strong[Password1] PASSED      [ 83%]
+tests_ai/test_validators.py::test_password_strong[P@ssw0rd!] PASSED      [ 86%]
+tests_ai/test_validators.py::test_password_strong[\u043d\u0443\u0443\u0446\u04af\u043312] PASSED [ 88%]
+tests_ai/test_validators.py::test_password_strong[pw5] PASSED            [ 90%]
+tests_ai/test_validators.py::test_password_length_boundary[abc1234-weak] PASSED [ 93%]
+tests_ai/test_validators.py::test_password_length_boundary[abc12345-strong] PASSED [ 95%]
+tests_ai/test_validators.py::test_password_length_boundary[abcdefgh-medium] PASSED [ 97%]
+tests_ai/test_validators.py::test_password_length_boundary[abc123456-strong] PASSED [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_email_multiple_at[a@@b.com] _______________________
+
+email = 'a@@b.com'
+
+    @pytest.mark.parametrize("email", [
+        "a@@b.com",
+        "a@b@c.com",
+        "a@b.com@c.org",
+    ])
+    def test_email_multiple_at(email):
+>       assert validators.is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = <function is_valid_email at 0x7c32b94d00e0>('a@@b.com')
+E        +    where <function is_valid_email at 0x7c32b94d00e0> = validators.is_valid_email
+
+tests_ai/test_validators.py:32: AssertionError
+______________________ test_email_multiple_at[a@b@c.com] _______________________
+
+email = 'a@b@c.com'
+
+    @pytest.mark.parametrize("email", [
+        "a@@b.com",
+        "a@b@c.com",
+        "a@b.com@c.org",
+    ])
+    def test_email_multiple_at(email):
+>       assert validators.is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = <function is_valid_email at 0x7c32b94d00e0>('a@b@c.com')
+E        +    where <function is_valid_email at 0x7c32b94d00e0> = validators.is_valid_email
+
+tests_ai/test_validators.py:32: AssertionError
+____________________ test_email_multiple_at[a@b.com@c.org] _____________________
+
+email = 'a@b.com@c.org'
+
+    @pytest.mark.parametrize("email", [
+        "a@@b.com",
+        "a@b@c.com",
+        "a@b.com@c.org",
+    ])
+    def test_email_multiple_at(email):
+>       assert validators.is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = <function is_valid_email at 0x7c32b94d00e0>('a@b.com@c.org')
+E        +    where <function is_valid_email at 0x7c32b94d00e0> = validators.is_valid_email
+
+tests_ai/test_validators.py:32: AssertionError
+__________________ test_email_domain_without_dot[a@localhost] __________________
+
+email = 'a@localhost'
+
+    @pytest.mark.parametrize("email", [
+        "a@localhost",
+        "user@company",
+        "a.b@localhost",
+        "a@",
+    ])
+    def test_email_domain_without_dot(email):
+>       assert validators.is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = <function is_valid_email at 0x7c32b94d00e0>('a@localhost')
+E        +    where <function is_valid_email at 0x7c32b94d00e0> = validators.is_valid_email
+
+tests_ai/test_validators.py:42: AssertionError
+_________________ test_email_domain_without_dot[user@company] __________________
+
+email = 'user@company'
+
+    @pytest.mark.parametrize("email", [
+        "a@localhost",
+        "user@company",
+        "a.b@localhost",
+        "a@",
+    ])
+    def test_email_domain_without_dot(email):
+>       assert validators.is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = <function is_valid_email at 0x7c32b94d00e0>('user@company')
+E        +    where <function is_valid_email at 0x7c32b94d00e0> = validators.is_valid_email
+
+tests_ai/test_validators.py:42: AssertionError
+_________________ test_email_domain_without_dot[a.b@localhost] _________________
+
+email = 'a.b@localhost'
+
+    @pytest.mark.parametrize("email", [
+        "a@localhost",
+        "user@company",
+        "a.b@localhost",
+        "a@",
+    ])
+    def test_email_domain_without_dot(email):
+>       assert validators.is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = <function is_valid_email at 0x7c32b94d00e0>('a.b@localhost')
+E        +    where <function is_valid_email at 0x7c32b94d00e0> = validators.is_valid_email
+
+tests_ai/test_validators.py:42: AssertionError
+______________________ test_email_domain_without_dot[a@] _______________________
+
+email = 'a@'
+
+    @pytest.mark.parametrize("email", [
+        "a@localhost",
+        "user@company",
+        "a.b@localhost",
+        "a@",
+    ])
+    def test_email_domain_without_dot(email):
+>       assert validators.is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = <function is_valid_email at 0x7c32b94d00e0>('a@')
+E        +    where <function is_valid_email at 0x7c32b94d00e0> = validators.is_valid_email
+
+tests_ai/test_validators.py:42: AssertionError
+__________________ test_email_empty_local_part[@example.com] ___________________
+
+email = '@example.com'
+
+    @pytest.mark.parametrize("email", [
+        "@example.com",
+        "@b.co",
+    ])
+    def test_email_empty_local_part(email):
+>       assert validators.is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = <function is_valid_email at 0x7c32b94d00e0>('@example.com')
+E        +    where <function is_valid_email at 0x7c32b94d00e0> = validators.is_valid_email
+
+tests_ai/test_validators.py:50: AssertionError
+______________________ test_email_empty_local_part[@b.co] ______________________
+
+email = '@b.co'
+
+    @pytest.mark.parametrize("email", [
+        "@example.com",
+        "@b.co",
+    ])
+    def test_email_empty_local_part(email):
+>       assert validators.is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = <function is_valid_email at 0x7c32b94d00e0>('@b.co')
+E        +    where <function is_valid_email at 0x7c32b94d00e0> = validators.is_valid_email
+
+tests_ai/test_validators.py:50: AssertionError
+_____________________ test_email_blocked_domain_uppercase ______________________
+
+    def test_email_blocked_domain_uppercase():
+>       assert validators.is_valid_email("A@TEST.COM") is False
+E       AssertionError: assert True is False
+E        +  where True = <function is_valid_email at 0x7c32b94d00e0>('A@TEST.COM')
+E        +    where <function is_valid_email at 0x7c32b94d00e0> = validators.is_valid_email
+
+tests_ai/test_validators.py:62: AssertionError
+________________________ test_email_empty_domain_label _________________________
+
+    def test_email_empty_domain_label():
+>       assert validators.is_valid_email("a@.com") is False
+E       AssertionError: assert True is False
+E        +  where True = <function is_valid_email at 0x7c32b94d00e0>('a@.com')
+E        +    where <function is_valid_email at 0x7c32b94d00e0> = validators.is_valid_email
+
+tests_ai/test_validators.py:66: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai/test_validators.py::test_email_multiple_at[a@@b.com] - Assert...
+FAILED tests_ai/test_validators.py::test_email_multiple_at[a@b@c.com] - Asser...
+FAILED tests_ai/test_validators.py::test_email_multiple_at[a@b.com@c.org] - A...
+FAILED tests_ai/test_validators.py::test_email_domain_without_dot[a@localhost]
+FAILED tests_ai/test_validators.py::test_email_domain_without_dot[user@company]
+FAILED tests_ai/test_validators.py::test_email_domain_without_dot[a.b@localhost]
+FAILED tests_ai/test_validators.py::test_email_domain_without_dot[a@] - Asser...
+FAILED tests_ai/test_validators.py::test_email_empty_local_part[@example.com]
+FAILED tests_ai/test_validators.py::test_email_empty_local_part[@b.co] - Asse...
+FAILED tests_ai/test_validators.py::test_email_blocked_domain_uppercase - Ass...
+FAILED tests_ai/test_validators.py::test_email_empty_domain_label - Assertion...
+======================== 11 failed, 32 passed in 0.04s =========================

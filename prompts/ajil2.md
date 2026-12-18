@@ -135,3 +135,198 @@ def test_password_strength_invalid_types(invalid_input):
         validators.password_strength(invalid_input)
 
 ```
+
+## Туршилт 2. Specification-based testing
+
+AI: ChatGPT
+Загвар: GPT-6.2 Sol
+Огноо: 2026-12-18
+
+### Prompt
+
+Та программ хангамжийн QA инженер.
+
+validators.py файлын docstring нь бизнесийн спецификаци юм.
+Код спецификациас зөрвөл тестийг СПЕЦИФИКАЦИЙН дагуу бич.
+Functional, negative, boundary болон edge-case тестүүдийг
+хамруулж pytest.mark.parametrize ашигла.
+
+Тодорхойгүй шаардлагыг тусад нь тэмдэглэ.
+Үндсэн кодыг өөрчлөхгүйгээр pytest тестүүд үүсгэ.
+
+### AI-д өгсөн эх файл
+
+
+```python
+"""
+Лаб 14, Ажил 2-ын бай модуль.
+
+СПЕЦИФИКАЦИ (бизнесийн шаардлага):
+  is_valid_email(email):
+    1. '@' тэмдэгт яг НЭГ байх ёстой.
+    2. '@'-ийн ДАРААХ хэсэгт дор хаяж нэг '.' байх ёстой (домэйн: b.co г.м).
+    3. '@'-ийн өмнөх хэсэг хоосон биш байх ёстой.
+    4. test.com домэйныг (дотоод тестийн домэйн тул) хүлээж авахгүй.
+    Бүгд биелвэл True, эс бөгөөс False.
+
+  password_strength(pw):
+    'weak'   — урт < 8
+    'medium' — урт >= 8, гэхдээ тоо ЭСВЭЛ үсэг дутуу
+    'strong' — урт >= 8, дор хаяж нэг тоо БА нэг үсэгтэй
+
+АНХААР: Хэрэгжүүлэлт спецификациас зөрсөн байж болно —
+AI-гаар тест бичүүлээд аль нь буруугаа олох нь таны ажил.
+"""
+
+
+def is_valid_email(email):
+    if "@" not in email:
+        return False
+    if email.endswith("@test.com"):
+        return False
+    return True
+
+
+def password_strength(pw):
+    if len(pw) < 8:
+        return "weak"
+    has_digit = any(c.isdigit() for c in pw)
+    has_alpha = any(c.isalpha() for c in pw)
+    if has_digit and has_alpha:
+        return "strong"
+    return "medium"
+
+```
+
+### AI-ийн хариулт
+
+ChatGPT нь спецификацид үндэслэн 43 тест үүсгэсэн.
+И-мэйлийн @ тэмдэгтийн тоо, домэйнд цэг байгаа эсэх,
+local part хоосон эсэх, хориглосон домэйн болон
+нууц үгийн ангиллыг шалгах тестүүд багтсан.
+
+Тодорхойгүй хоёр нөхцөл:
+
+- A@TEST.COM: домэйны том жижиг үсгийн ялгааг заагаагүй.
+- a@.com: домэйны хэсэг хоосон байж болох эсэхийг заагаагүй.
+
+Эдгээрийг тусдаа тестээр шалгаж, үр дүн гарсны дараа
+спецификацийн тайлбарыг сонгож үндэслэл бичнэ.
+
+### AI-ийн үүсгэсэн тестийн код
+
+
+```python
+import pytest
+import validators
+
+
+@pytest.mark.parametrize("email", [
+    "user@example.com",
+    "a@b.co",
+    "admin@company.mn",
+    "user.name@example.com",
+    "user+tag@example.com",
+    "user@sub.test.com",
+])
+def test_valid_email(email):
+    assert validators.is_valid_email(email) is True
+
+
+@pytest.mark.parametrize("email", [
+    "",
+    "plainaddress",
+    "user.example.com",
+])
+def test_email_missing_at(email):
+    assert validators.is_valid_email(email) is False
+
+
+@pytest.mark.parametrize("email", [
+    "a@@b.com",
+    "a@b@c.com",
+    "a@b.com@c.org",
+])
+def test_email_multiple_at(email):
+    assert validators.is_valid_email(email) is False
+
+
+@pytest.mark.parametrize("email", [
+    "a@localhost",
+    "user@company",
+    "a.b@localhost",
+    "a@",
+])
+def test_email_domain_without_dot(email):
+    assert validators.is_valid_email(email) is False
+
+
+@pytest.mark.parametrize("email", [
+    "@example.com",
+    "@b.co",
+])
+def test_email_empty_local_part(email):
+    assert validators.is_valid_email(email) is False
+
+
+@pytest.mark.parametrize("email", [
+    "user@test.com",
+    "admin@test.com",
+])
+def test_email_blocked_domain(email):
+    assert validators.is_valid_email(email) is False
+
+
+def test_email_blocked_domain_uppercase():
+    assert validators.is_valid_email("A@TEST.COM") is False
+
+
+def test_email_empty_domain_label():
+    assert validators.is_valid_email("a@.com") is False
+
+
+@pytest.mark.parametrize("pw", [
+    "",
+    "a",
+    "1234567",
+    "abc1234",
+    "abcdefg",
+])
+def test_password_weak(pw):
+    assert validators.password_strength(pw) == "weak"
+
+
+@pytest.mark.parametrize("pw", [
+    "abcdefgh",
+    "12345678",
+    "!@#$%^&*",
+    "abcdef!@",
+    "123456!@",
+    "a" * 100,
+])
+def test_password_medium(pw):
+    assert validators.password_strength(pw) == "medium"
+
+
+@pytest.mark.parametrize("pw", [
+    "abcdef12",
+    "abc12345",
+    "Password1",
+    "P@ssw0rd!",
+    "нууцүг12",
+    "a" * 100 + "1",
+])
+def test_password_strong(pw):
+    assert validators.password_strength(pw) == "strong"
+
+
+@pytest.mark.parametrize("pw, expected", [
+    ("abc1234", "weak"),
+    ("abc12345", "strong"),
+    ("abcdefgh", "medium"),
+    ("abc123456", "strong"),
+])
+def test_password_length_boundary(pw, expected):
+    assert validators.password_strength(pw) == expected
+
+```
