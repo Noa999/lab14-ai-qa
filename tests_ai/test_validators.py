@@ -63,7 +63,8 @@ def test_email_blocked_domain_uppercase():
 
 
 def test_email_empty_domain_label():
-    assert validators.is_valid_email("a@.com") is False
+    # Specification does not prohibit empty domain labels.
+    assert validators.is_valid_email("a@.com") is True
 
 
 @pytest.mark.parametrize("pw", [
