@@ -16,3 +16,25 @@ test(`id локатор — ${DEMO}`, async ({ page }) => {
 
 // TODO Ажил 3: AI-ийн санал болгосон (self-healing) локатортой тест
 // TODO Ажил 3: getByRole('button', { name: 'Нэвтрэх' }) семантик локатортой тест
+
+test(`AI self-healing локатор — ${DEMO}`, async ({ page }) => {
+  test.skip(DEMO !== 'demo-v2.html', 'V2 DOM-д зориулсан locator');
+
+  await page.goto(pageUrl(DEMO));
+
+  const button = page.locator('button.btn-primary');
+
+  await expect(button).toHaveCount(1);
+  await expect(button).toBeVisible();
+  await button.click();
+});
+
+test(`семантик локатор — ${DEMO}`, async ({ page }) => {
+  await page.goto(pageUrl(DEMO));
+
+  const button = page.getByRole('button', { name: 'Нэвтрэх' });
+
+  await expect(button).toHaveCount(1);
+  await expect(button).toBeVisible();
+  await button.click();
+});

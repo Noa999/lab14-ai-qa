@@ -145,3 +145,63 @@ ChatGPT specification-based тест, кодын засвар,
 тодорхойгүй шаардлагын шийдэл болон тайлангийн
 бичвэрийг санал болгосон. Оюутан тестүүдийг өөрийн
 орчинд ажиллуулж, үр дүнг хадгалан commit хийсэн.
+
+## Ажил 3. Self-healing болон семантик локатор
+
+### Туршилтын үр дүн
+
+| Туршилт | Locator | Үр дүн | Хугацаа |
+|---|---|---|---|
+| Demo V1 | #loginBtn | 1 passed | 1.1s |
+| Demo V2 | #loginBtn | 1 failed | 10.1s |
+| AI self-healing V2 | button.btn-primary | 1 passed | 741ms |
+| Semantic V1 | getByRole | 1 passed | 642ms |
+| Semantic V2 | getByRole | 1 passed | 646ms |
+
+### Эвдрэлийн шалтгаан
+
+Demo V2 дээр loginBtn ID байхгүй болсон тул дараах
+алдаа гарсан:
+
+    TimeoutError: locator.click: Timeout 10000ms exceeded.
+    waiting for locator('#loginBtn')
+
+### AI-ийн санал
+
+ChatGPT-д шинэ HTML бүтцийг өгч тохирох locator
+санал болгуулсан. button.btn-primary locator нь
+V2 дахь товчны class-тай таарч байсан учраас
+итгэлцлийн түвшнийг өндөр гэж үнэлсэн.
+
+Санал болгосон locator-ийг тусдаа тестэд ашиглаж,
+элемент цорын ганц бөгөөд харагдаж байгааг шалгасны
+дараа click хийсэн.
+
+### Self-healing ба semantic locator-ийн харьцуулалт
+
+ID-д суурилсан locator нь HTML бүтэц өөрчлөгдөхөд эвдэрсэн.
+AI-ийн санал болгосон class locator шинэ хувилбар дээр
+амжилттай ажилласан ч class дахин өөрчлөгдвөл эвдрэх
+боломжтой. Харин semantic locator нь товчны role болон
+нэрэнд үндэслэсэн тул хоёр хувилбар дээр ажилласан.
+Self-healing нь эвдэрсэн тестийг хурдан засахад хэрэгтэй
+бол semantic locator нь ийм эвдрэлээс урьдчилан
+сэргийлэхэд илүү тохиромжтой. Энэ туршилтын хувьд
+урьдчилан сэргийлэх нь эвдэрсний дараа засахаас
+илүү үр дүнтэй гэж үзэж байна.
+
+### AI болон хүний оролцоо
+
+ChatGPT locator болон нэмэлт тестийн код санал болгосон.
+Оюутан тестүүдийг өөрийн орчинд ажиллуулж,
+үр дүнг хадгалсан. Энэ нь бүрэн автомат self-healing
+систем биш, AI-ийн тусламжтай locator засварласан туршилт.
+
+### Нотолгоо
+
+- [V1](results/pw-v1.txt)
+- [V2 broken](results/pw-v2-broken.txt)
+- [V2 healed](results/pw-v2-healed.txt)
+- [Semantic V1](results/pw-semantic-v1.txt)
+- [Semantic V2](results/pw-semantic-v2.txt)
+- [AI prompt](prompts/ajil3.md)
