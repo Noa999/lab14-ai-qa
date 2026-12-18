@@ -1,0 +1,64 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/nomunzaya/lab14-ai-qa/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/nomunzaya/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 43 items
+
+tests_ai/test_validators.py::test_valid_email[user@example.com] PASSED   [  2%]
+tests_ai/test_validators.py::test_valid_email[a@b.co] PASSED             [  4%]
+tests_ai/test_validators.py::test_valid_email[admin@company.mn] PASSED   [  6%]
+tests_ai/test_validators.py::test_valid_email[user.name@example.com] PASSED [  9%]
+tests_ai/test_validators.py::test_valid_email[user+tag@example.com] PASSED [ 11%]
+tests_ai/test_validators.py::test_valid_email[user@sub.test.com] PASSED  [ 13%]
+tests_ai/test_validators.py::test_email_missing_at[] PASSED              [ 16%]
+tests_ai/test_validators.py::test_email_missing_at[plainaddress] PASSED  [ 18%]
+tests_ai/test_validators.py::test_email_missing_at[user.example.com] PASSED [ 20%]
+tests_ai/test_validators.py::test_email_multiple_at[a@@b.com] PASSED     [ 23%]
+tests_ai/test_validators.py::test_email_multiple_at[a@b@c.com] PASSED    [ 25%]
+tests_ai/test_validators.py::test_email_multiple_at[a@b.com@c.org] PASSED [ 27%]
+tests_ai/test_validators.py::test_email_domain_without_dot[a@localhost] PASSED [ 30%]
+tests_ai/test_validators.py::test_email_domain_without_dot[user@company] PASSED [ 32%]
+tests_ai/test_validators.py::test_email_domain_without_dot[a.b@localhost] PASSED [ 34%]
+tests_ai/test_validators.py::test_email_domain_without_dot[a@] PASSED    [ 37%]
+tests_ai/test_validators.py::test_email_empty_local_part[@example.com] PASSED [ 39%]
+tests_ai/test_validators.py::test_email_empty_local_part[@b.co] PASSED   [ 41%]
+tests_ai/test_validators.py::test_email_blocked_domain[user@test.com] PASSED [ 44%]
+tests_ai/test_validators.py::test_email_blocked_domain[admin@test.com] PASSED [ 46%]
+tests_ai/test_validators.py::test_email_blocked_domain_uppercase PASSED  [ 48%]
+tests_ai/test_validators.py::test_email_empty_domain_label FAILED        [ 51%]
+tests_ai/test_validators.py::test_password_weak[] PASSED                 [ 53%]
+tests_ai/test_validators.py::test_password_weak[a] PASSED                [ 55%]
+tests_ai/test_validators.py::test_password_weak[1234567] PASSED          [ 58%]
+tests_ai/test_validators.py::test_password_weak[abc1234] PASSED          [ 60%]
+tests_ai/test_validators.py::test_password_weak[abcdefg] PASSED          [ 62%]
+tests_ai/test_validators.py::test_password_medium[abcdefgh] PASSED       [ 65%]
+tests_ai/test_validators.py::test_password_medium[12345678] PASSED       [ 67%]
+tests_ai/test_validators.py::test_password_medium[!@#$%^&*] PASSED       [ 69%]
+tests_ai/test_validators.py::test_password_medium[abcdef!@] PASSED       [ 72%]
+tests_ai/test_validators.py::test_password_medium[123456!@] PASSED       [ 74%]
+tests_ai/test_validators.py::test_password_medium[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] PASSED [ 76%]
+tests_ai/test_validators.py::test_password_strong[abcdef12] PASSED       [ 79%]
+tests_ai/test_validators.py::test_password_strong[abc12345] PASSED       [ 81%]
+tests_ai/test_validators.py::test_password_strong[Password1] PASSED      [ 83%]
+tests_ai/test_validators.py::test_password_strong[P@ssw0rd!] PASSED      [ 86%]
+tests_ai/test_validators.py::test_password_strong[\u043d\u0443\u0443\u0446\u04af\u043312] PASSED [ 88%]
+tests_ai/test_validators.py::test_password_strong[pw5] PASSED            [ 90%]
+tests_ai/test_validators.py::test_password_length_boundary[abc1234-weak] PASSED [ 93%]
+tests_ai/test_validators.py::test_password_length_boundary[abc12345-strong] PASSED [ 95%]
+tests_ai/test_validators.py::test_password_length_boundary[abcdefgh-medium] PASSED [ 97%]
+tests_ai/test_validators.py::test_password_length_boundary[abc123456-strong] PASSED [100%]
+
+=================================== FAILURES ===================================
+________________________ test_email_empty_domain_label _________________________
+
+    def test_email_empty_domain_label():
+>       assert validators.is_valid_email("a@.com") is False
+E       AssertionError: assert True is False
+E        +  where True = <function is_valid_email at 0x75e088fd99e0>('a@.com')
+E        +    where <function is_valid_email at 0x75e088fd99e0> = validators.is_valid_email
+
+tests_ai/test_validators.py:66: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai/test_validators.py::test_email_empty_domain_label - Assertion...
+========================= 1 failed, 42 passed in 0.03s =========================
